@@ -44,6 +44,8 @@ No.| Topic| Description
 
 8| Object-Oriented Programming| Classes, objects, inheritance, encapsulation
 
+9 | Exception Handling | try, except, finally, else, assert, raise
+
 
 More to come...
 
