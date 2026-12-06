@@ -11,6 +11,8 @@ class ContactBook:
 
         try:
             name = str(input("Enter Name")).strip()
+            if len(name)<1:
+                return print("Name is not valid")
             phone = input("Enter Phone no.").strip()
             if len(phone) != 10 or not phone.isdigit():
                 return print("Phone Number is Invalid")
@@ -38,11 +40,13 @@ class ContactBook:
             print(contact)
         
         try:
-            choice = input("Enter contact name you want to edit: ")
+            choice = input("Enter contact name you want to edit: ").strip()
             for contact in contacts[self.__user]:
                 if contact["name"].lower() == choice.lower():
 
                     name = str(input("Enter New Name: ")).strip()
+                    if len(name)<1:
+                        return print("Name is not valid")
                     phone = input("Enter New Phone no.: ").strip()
 
                     if len(phone) != 10 or not phone.isdigit():
@@ -84,7 +88,7 @@ class ContactBook:
         for contact in contacts[self.__user]:
                 print(contact)    
         try:
-            choice = input("Enter contact name you want to delete: ")
+            choice = input("Enter contact name you want to delete: ").strip()
             for contact in contacts[self.__user]:
                 if contact["name"].lower() == choice.lower():
                     DB.delete(self.__user,contact)
