@@ -10,8 +10,8 @@ class ContactBook:
         print("Add Details of Contact")
 
         try:
-            name = str(input("Enter Name"))
-            phone = input("Enter Phone no.")
+            name = str(input("Enter Name")).strip()
+            phone = input("Enter Phone no.").strip()
             if len(phone) != 10 or not phone.isdigit():
                 return print("Phone Number is Invalid")
             status = DB.exist_or_not(self.__user,phone)
@@ -42,8 +42,8 @@ class ContactBook:
             for contact in contacts[self.__user]:
                 if contact["name"].lower() == choice.lower():
 
-                    name = input("Enter New Name: ")
-                    phone = input("Enter New Phone no.: ")
+                    name = str(input("Enter New Name: ")).strip()
+                    phone = input("Enter New Phone no.: ").strip()
 
                     if len(phone) != 10 or not phone.isdigit():
                         return print("Phone Number is Invalid")
