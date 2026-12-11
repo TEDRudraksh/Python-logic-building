@@ -46,6 +46,10 @@ No.| Topic| Description
 
 9 | Exception Handling | try, except, finally, else, assert, raise
 
+10 | Threading | Lock, Rlock, deadlock, thread class, thread function
+
+11 | File Handling | with , mode, read,write,append,replace 
+
 
 More to come...
 
