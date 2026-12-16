@@ -1,0 +1,95 @@
+create table person ( id int primary key , name varchar(100) not null , age int not null);
+
+create table passport ( id int primary key , passport_number varchar(100) not null , person_id int not null unique, foreign key(person_id) references person(id));
+
+
+create table department ( id int primary key auto_increment , department_name varchar(100) not null)
+
+create table employee ( id int primary key , name varchar(100) not null , salary int not null, department_id int not null ,foreign key(department_id) references department(id));
+
+select employee.name , department.department_name from employee inner join department on employee.department_id = department.id
+
+
+create table student ( id int primary key auto_increment , name varchar(100) not null , email varchar(100) not null );
+
+create table course ( id int primary key auto_increment , course_name varchar(100) not null , duration int not null );
+
+create table student_course( student_id int not null,course_id int not null , enrollment_date Date not null, primary key(student_id,course_id), foreign key(student_id) references student(id), foreign key(course_id) references course(id));
+
+
+create view employee_details as select e.id,e.name,e.salary,d.department_name from employee e join department d on e.department_id = d.id;
+
+
+select * from employee_details;
+
+create view high_salary_employees as select * from employee where salary>50000;
+
+select * from high_salary_employees
+
+update high_salary_employees set salary = 60000 where id = 101;
+
+create view it_employee as select * from employee where department_id = 1;
+
+INSERT INTO employee_details (id, name, salary, department_name) VALUES (21, 'Amit', 55000, 'IT');
+
+
+create view department_salary_summary as select department.department_name,count(employee.id),avg(employee.salary),min(employee.salary),max(employee.salary) from employee left join department on department.id = employee.department_id group by department.department_name;
+
+show full tables;
+
+
+SELECT TABLE_NAME, IS_UPDATABLE FROM information_schema.VIEWS 
+
+create table customer (id int primary key , name varchar(20) not null , city varchar(20) not null);
+
+create table orders (id int primary key , order_date varchar(20) not null , amount int not null, customer_id int  not null , foreign key(customer_id) references customer(id));
+
+create table category(id int primary key, category_name varchar(50) not null unique);
+
+create table product (id int primary key , product_name varchar(20) not null , price int not null, category_id int not null , foreign key(category_id) references category(id));
+
+
+select c.name , o.id, o.amount from customer c inner join orders o on o.customer_id = c.id; 
+
+select c.name , o.id, o.amount from customer c left join orders o on c.id = o.customer_id; 
+
+select o.*, c.* from orders o left join customer c on o.customer_id = c.id;
+
+select c.name , o.id, o.amount, p.product_name,ca.category_name from customer c inner join orders o on o.customer_id = c.id; 
+
+create table order_item (id int primary key, order_id int not null, product_id int not null, quantity int not null, foreign key (order_id) references orders(id), foreign key (product_id) references product(id));
+
+select c.name , o.id, o.amount, p.product_name,ca.category_name from customer c inner join orders o on o.customer_id = c.id  inner join order_item oi on o.id = oi.order_id  inner join product p on oi.product_id = p.id inner join category ca on p.category_id = ca.id;
+
+
+create table employee (id int primary key, name varchar(50) not null, salary int not null, manager_id int null, foreign key (manager_id) references employee(id));
+
+
+select e.id, e.name , m.name from employee e join employee m on e.manager_id = m.id;
+
+select c.name,count(o.id) from customer c join orders o on not o.customer_id = c.id group by c.id; 
+
+select d.department_name,count(e.id),round(AVG(e.salary), 2) from department d left join employee e on d.id = e.department_id group by d.id;
+
+select d.department_name,count(e.id),round(AVG(e.salary), 2) from department d left join employee e on d.id = e.department_id group by d.id having round(AVG(e.salary), 2)>90000;
+
+
+
+select s.name , c.course_name , sc.enrollment_date from student s left join student_course sc on s.id = sc.student_id  left join course c on sc.course_id = c.id;
+
+select c.name , o.id, o.amount from customer c left join orders o on c.id = o.customer_id where o.id is null;
+
+select p.id ,p.product_name, p.price from product p left join order_item oi on p.id = oi.product_id where oi.id is null;
+
+select d.id ,d.department_name, p.price from department d left join employee e on d.id = e.department_id where e.id is null;
+
+
+delete from country where  id = 2;
+
+
+create table department ( id int primary key auto_increment , department_name varchar(100) not null)
+
+create table employee ( id int primary key , name varchar(100) not null , salary int not null, department_id int not null ,foreign key(department_id) references department(id) on update cascade);
+
+update department set id = 10 where id = 1;
+
